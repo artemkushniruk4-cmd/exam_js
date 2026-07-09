@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: #e5e5e5;
+    font-family: Arial, sans-serif;
+    color: #333;
+    padding: 25px;
+}
+.app-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ccc;
+}
+.logo {
+    color: #008b8b;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+.search-box {
+    display: flex;
+    border: 1px solid #ccc;
+    background: #fff;
+    width: 250px;
+}
+.search-box input {
+    border: none;
+    padding: 8px;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+}
+.search-box button {
+    border: none;
+    background: none;
+    padding: 0 10px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* Вкладки */
+.tabs-nav {
+    display: flex;
+    background-color: #444;
+    margin-top: 1px;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    color: #bbb;
+    padding: 12px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn:hover {
+    color: #fff;
+}
+.tab-btn.active {
+    background-color: #fff;
+    color: #333;
+}
+
+/* Спільні класи блоків */
+.content-area {
+    margin-top: 20px;
+}
+.card {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.section-title {
+    color: #008b8b;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.current-weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+.cw-main {
+    text-align: center;
+}
+.cw-icon {
+    width: 70px;
+    height: 70px;
+}
+.cw-desc {
+    font-size: 14px;
+    color: #666;
+    text-transform: capitalize;
+}
+.cw-temp-block {
+    text-align: center;
+}
+.cw-temp {
+    font-size: 52px;
+    color: #333;
+}
+.cw-feel {
+    font-size: 13px;
+    color: #555;
+    margin-top: 2px;
+}
+.cw-sun {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+}
+.cw-date {
+    grid-column: 1 / span 3;
+    text-align: right;
+    color: #008b8b;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: -10px;
+}
+
+/* Таблиці HOURLY */
+.table-responsive {
+    overflow-x: auto;
+}
+.hourly-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+}
+.hourly-table tr:first-child th {
+    color: #008b8b;
+    font-weight: bold;
+}
+.hourly-table th, .hourly-table td {
+    padding: 10px 5px;
+    white-space: nowrap;
+}
+.hourly-table td {
+    color: #444;
+}
+.hourly-table tr td:first-child, .hourly-table tr th:first-child {
+    font-weight: bold;
+    text-align: left;
+    color: #333;
+    padding-left: 10px;
+}
+.hourly-icon {
+    width: 35px;
+    height: 35px;
+    vertical-align: middle;
+}
+
+.nearby-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.nearby-card {
+    background-color: #fff;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.nearby-card:hover {
+    transform: translateY(-2px);
+}
+.nearby-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+.nearby-icon {
+    width: 50px;
+    height: 50px;
+}
+.nearby-temp {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* 5-day forecast картки */
+.forecast-5day-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+.forecast-day-card {
+    background-color: #f2f2f2;
+    border: 1px solid #ddd;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.forecast-day-card.active {
+    background-color: #fff;
+    border-color: #008b8b;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.fd-name {
+    color: #008b8b;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+.fd-date {
+    font-size: 12px;
+    color: #777;
+    margin-top: 3px;
+}
+.fd-icon {
+    width: 60px;
+    height: 60px;
+}
+.fd-temp {
+    font-size: 22px;
+    font-weight: bold;
+}
+.fd-desc {
+    font-size: 12px;
+    color: #555;
+    margin-top: 5px;
+    text-transform: capitalize;
+}
+
+.error-container {
+    background-color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.error-404 {
+    font-size: 100px;
+    font-weight: bold;
+    color: #ccc;
+    line-height: 1;
+}
+.error-text-bold {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: #333;
+}
+.error-subtext {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+}
+.margin-top-20 { margin-top: 20px; }
+
+@media (max-width: 650px) {
+    .current-weather-grid { grid-template-columns: 1fr; gap: 15px; text-align: center; }
+    .cw-sun, .cw-date { text-align: center; }
+    .nearby-grid, .forecast-5day-grid { grid-template-columns: 1fr; }
+}
